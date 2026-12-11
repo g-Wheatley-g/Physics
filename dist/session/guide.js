@@ -254,6 +254,11 @@ async function exportTicket(ticket, layout) {
   page.documentElement.lang = "ru";
   page.documentElement.dataset.view = layout;
   page.body.className = "export-document";
+  const palette = getComputedStyle(document.documentElement);
+  for (const property of Array.from(palette)) {
+    if (property.startsWith("--")) page.documentElement.style.setProperty(property, palette.getPropertyValue(property));
+  }
+  page.documentElement.style.colorScheme = "dark";
   const charset = page.createElement("meta");
   charset.setAttribute("charset", "utf-8");
   page.head.prepend(charset);

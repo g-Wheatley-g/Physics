@@ -13,29 +13,6 @@ const pluralRules = new Intl.PluralRules("ru");
 const countLabels = { one: "вопрос", few: "вопроса", many: "вопросов", other: "вопроса" };
 const questionCollator = new Intl.Collator("ru", { sensitivity: "base", numeric: true });
 
-const themePicker = document.querySelector("#theme");
-const themeKey = "physics-test-theme";
-
-function applyTheme(theme) {
-  if (!["green", "red", "sea"].includes(theme)) return;
-  document.documentElement.dataset.theme = theme;
-  if (themePicker) themePicker.value = theme;
-}
-
-try {
-  applyTheme(localStorage.getItem(themeKey));
-} catch {
-  // Local storage may be disabled or unavailable for an offline copy.
-}
-themePicker?.addEventListener("change", () => {
-  applyTheme(themePicker.value);
-  try {
-    localStorage.setItem(themeKey, themePicker.value);
-  } catch {
-    // The choice still applies to the open page.
-  }
-});
-
 function normalizeWord(word) {
   return word.normalize("NFKC").toLowerCase().replaceAll("ё", "е");
 }
