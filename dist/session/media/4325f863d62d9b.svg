@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="580" height="272" viewBox="0 0 580 272" role="img" aria-label="Заряженная сферическая оболочка и две гауссовы поверхности">
+<rect width="580" height="272" rx="14" fill="#fffefa"/>
+<g fill="none" stroke="#648578" stroke-width="2" stroke-dasharray="6 5"><circle cx="154" cy="120" r="35"/><circle cx="424" cy="120" r="91"/></g>
+<g fill="none" stroke="#1b5541" stroke-width="4"><circle cx="154" cy="120" r="63"/><circle cx="424" cy="120" r="63"/></g>
+<g stroke="#45685a" stroke-width="1.6"><path d="M154 120h63m-63 0 23-26m247 26h91m-91 0 45-45" /></g>
+<g fill="#1b5541"><circle cx="154" cy="120" r="3"/><circle cx="424" cy="120" r="3"/></g>
+<g fill="#193a30" font-family="system-ui,sans-serif" font-size="16"><text x="195" y="113">R</text><text x="168" y="101">r</text><text x="450" y="88">R</text><text x="492" y="112">r</text><text x="130" y="220">r &lt; R</text><text x="400" y="231">r &gt; R</text><text x="99" y="246">Внутри E = 0</text><text x="317" y="255">Внутри поверхности заряд Q</text></g>
+</svg>

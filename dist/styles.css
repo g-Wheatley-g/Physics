@@ -665,50 +665,12 @@ h1 {
 }
 
 .session-button.action {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
   background: var(--surface);
   color: var(--accent);
 }
-
-.session-button.action[aria-expanded="true"] {
-  border-color: var(--line-selected);
-  background: var(--surface-selected);
-}
-
-.session-filters {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(9rem, 14rem);
-  gap: .85rem 1rem;
-  max-width: 46rem;
-}
-
-.session-field { min-width: 0; }
-.session-field label {
-  display: block;
-  margin-bottom: .45rem;
-  color: var(--muted);
-  font-size: .92rem;
-  font-weight: 620;
-}
-.session-field .search-box { margin-top: 0; width: 100%; }
-.session-field select { min-height: 3.6rem; }
-.session-field select:disabled { cursor: default; }
-.session-status, .session-topics { margin-top: 1.25rem; }
-
-.session-topics { display: grid; gap: .65rem; }
-.session-topic {
-  padding: .85rem 1rem;
-  border: 1px solid var(--line);
-  border-radius: .75rem;
-  background: var(--surface);
-}
-.session-topic summary { font-weight: 650; cursor: pointer; }
-.session-topic summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
-.session-topic summary span { margin-inline-start: .65rem; color: var(--muted); font-size: .9rem; }
-.session-topic section { margin-top: 1rem; line-height: 1.55; }
-.session-topic section h3 { margin-bottom: .35rem; font-size: 1rem; color: var(--accent); }
-.session-topic section p + p { margin-top: .5rem; }
-.session-topic section ul, .session-topic section ol { margin-block: 0; padding-inline-start: 1.35rem; }
-.session-topic section p, .session-topic section li { overflow-wrap: anywhere; white-space: pre-wrap; }
 
 #quiz-builder, #quiz-attempt { max-width: 56rem; }
 
@@ -848,7 +810,6 @@ h1 {
 }
 
 @media (max-width: 30rem) {
-  .session-filters { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 26rem) {
