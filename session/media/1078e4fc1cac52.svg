@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="510" height="288" viewBox="0 0 510 288" role="img" aria-label="Вращающийся вектор A и его проекции на комплексной плоскости">
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4 0 8Z" fill="#204b3c"/></marker></defs>
+<rect width="510" height="288" rx="14" fill="#fffefa"/>
+<path d="M107 239a132 132 0 0 1 264 0" fill="none" stroke="#92a097" stroke-width="2"/>
+<g fill="none" stroke="#204b3c" stroke-width="2" marker-end="url(#arrow)"><path d="M71 239H420"/><path d="M239 254V49"/><path d="M239 239L341 155" stroke-width="3"/><path d="M283 239A44 44 0 0 0 273 211" marker-end="none"/></g>
+<path d="M239 155H341V239" fill="none" stroke="#688679" stroke-width="1.6" stroke-dasharray="6 5"/>
+<circle cx="341" cy="155" r="4" fill="#204b3c"/>
+<g fill="#18382d" font-family="system-ui,sans-serif" font-size="17"><text x="426" y="245">Re z</text><text x="248" y="53">Im z</text><text x="310" y="153">A⃗</text><text x="288" y="226">φ</text><text x="216" y="262">0</text><text x="331" y="262">x</text><text x="220" y="159">y</text></g>
+</svg>

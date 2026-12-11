@@ -7,13 +7,11 @@
   <meta name="robots" content="noindex, nofollow">
   <meta name="description" content="Вопросы по физике с ответами, поиск по алфавиту и тест на 30 вопросов.">
   <title>Physics. Test</title>
-  <link rel="stylesheet" href="./styles.css?v=86878e7ea25d">
+  <link rel="stylesheet" href="./styles.css?v=203d4ec1a07b">
   <script src="./questions.js?v=88bfcd524ec3" defer></script>
   <script src="./lms-questions.js?v=a0027b1e7621" defer></script>
   <script src="./pdf-questions.js?v=7097f5ee5f74" defer></script>
-  <script src="./app.js?v=0878dd215b7f" defer></script>
-  <script src="./session-topics.js?v=4969947a8fe6" defer></script>
-  <script src="./session.js?v=f42c58b0d787" defer></script>
+  <script src="./app.js?v=d0c53ff84ffd" defer></script>
   <script src="./quiz-bank.js?v=81c0d00f7445" defer></script>
   <script src="./quiz.js?v=a3eb57daf907" defer></script>
 </head>
@@ -25,7 +23,7 @@
           <span class="brand-mark" aria-hidden="true"><i></i></span>
           <span>Physics<span class="brand-period">.</span> Test</span>
         </div>
-        <button type="button" class="action session-button" id="session-button" aria-expanded="false" aria-controls="panel-session">Сессия</button>
+        <a class="action session-button" href="./session/index.html">Сессия</a>
       </div>
       <div class="theme-picker">
         <label class="visually-hidden" for="theme">Цвет темы</label>
@@ -94,33 +92,6 @@
       <nav class="alphabet-letters" id="alphabet-letters" aria-label="Перейти к букве"></nav>
       <div id="alphabet-list"></div>
     </div>
-
-    <section id="panel-session" class="secondary-panel" aria-labelledby="session-title" hidden>
-      <div class="section-intro">
-        <h1 id="session-title">Подготовка к сессии</h1>
-      </div>
-
-      <form class="session-filters" role="search" aria-label="Поиск материалов к сессии">
-        <div class="session-field">
-          <label for="session-search">Тема</label>
-          <div class="search-box">
-            <span class="search-icon" aria-hidden="true"></span>
-            <input id="session-search" type="search" placeholder="Введите название темы" autocomplete="off">
-          </div>
-        </div>
-        <div class="session-field">
-          <label for="session-category">Категория</label>
-          <div class="theme-picker">
-            <select id="session-category">
-              <option value="">Все категории</option>
-            </select>
-          </div>
-        </div>
-      </form>
-
-      <p class="empty-state session-status" id="session-status" role="status">Материалы пока не добавлены.</p>
-      <div class="session-topics" id="session-topics"></div>
-    </section>
 
     <div id="panel-quiz" class="secondary-panel" role="tabpanel" aria-labelledby="tab-quiz" tabindex="0" hidden>
       <div class="section-intro">
