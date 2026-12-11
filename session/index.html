@@ -4,224 +4,254 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Сессия по физике | Physics. Test</title>
+<meta name="color-scheme" content="dark">
+<script src="../theme.js?v=dc967a5b07c2"></script>
+<link rel="stylesheet" href="../styles.css?v=203d4ec1a07b">
 <style>
-:root{color-scheme:light;--text:#202620;--muted:#59655d;--ink:#163c32;--paper:#fffefa;--bg:#edf1eb;--line:#d5ded2;--focus:#2c7059;--soft:#eaf1e8}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.58 system-ui,"Segoe UI",sans-serif}
-button,input,select{font:inherit}
-a{color:var(--ink);text-underline-offset:.2em}
-:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
-.top{background:#163c32;color:#f6faf3}
-.top-inner{max-width:1310px;margin:auto;padding:21px 30px;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
-.brand{font-family:Georgia,serif;font-weight:650;font-size:clamp(23px,3vw,34px);line-height:1.04;letter-spacing:-.025em}
-.term{font-size:.875rem;color:#d6e8d9}
-.shell{max-width:1310px;margin:auto;padding:24px 30px 60px;display:grid;grid-template-columns:minmax(245px,320px) minmax(0,1fr);gap:24px;align-items:start}
-.nav{position:sticky;top:15px;max-height:calc(100vh - 30px);display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-radius:13px;overflow:hidden}
-.nav-head{padding:16px 15px 11px;border-bottom:1px solid var(--line)}
-.nav-head h2{margin:0 0 8px;font-size:1.08rem}
-.nav-head input{width:100%;border:1px solid #aebdaf;background:#fff;border-radius:7px;padding:8px 10px;color:var(--text)}
-.toc{overflow:auto;padding:6px 9px 13px}
-.toc h3{margin:10px 6px 5px;color:var(--ink);font-size:.93rem}
-.toc ul{margin:0;padding:0;list-style:none}
-.toc a{display:grid;grid-template-columns:37px minmax(0,1fr);gap:5px;text-decoration:none;padding:7px 6px;font-size:.87rem;line-height:1.3;border-radius:6px}
-.toc a:hover,.toc a[aria-current="page"]{background:var(--soft)}
-.toc a[aria-current="page"]{box-shadow:inset 3px 0 var(--focus);font-weight:650}
-.toc .index{color:var(--ink);font-variant-numeric:tabular-nums;font-weight:650;text-align:right;padding-right:6px}
-.toc a.missing{color:var(--muted)}
-.toc small{display:block;color:var(--muted);font-size:.76rem;margin-top:3px}
-.controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
-.controls button,.controls select,.mobile-toc{border:1px solid #aebdaf;border-radius:8px;padding:7px 10px;background:var(--paper);color:var(--ink)}
-.controls button,.mobile-toc{cursor:pointer}
-.controls button:last-child{margin-left:auto;background:var(--ink);color:white;border-color:var(--ink)}
-.mobile-toc{display:none}
-.ticket{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:clamp(19px,4vw,47px);overflow-wrap:anywhere;min-width:0}
-.ticket header{padding-bottom:.8em;margin-bottom:1.05em;border-bottom:1px solid var(--line)}
-.ticket .label{margin:0;color:var(--muted);font-size:.85em;font-weight:650}
-.ticket h1{font:650 clamp(25px,3.8vw,44px)/1.12 Georgia,serif;color:var(--ink);margin:.21em 0 0;letter-spacing:-.025em}
-.ticket h2,.ticket h3,.ticket h4,.ticket h5{margin:1.13em 0 .4em;line-height:1.25;color:var(--ink)}
-.ticket h2{font-size:1.29em}.ticket h3{font-size:1.14em}.ticket h4,.ticket h5{font-size:1em}
-.ticket p,.ticket ul,.ticket ol{margin:.65em 0}
-.ticket li+li{margin-top:.22em}
-.ticket hr{border:0;border-top:1px solid var(--line);margin:1.3em 0}
-.ticket figure{margin:.83em 0;text-align:center;break-inside:avoid}
-.ticket figcaption{font-size:.87em;color:var(--muted);margin-top:.25em}
-.ticket figure img{display:block;margin:auto;max-width:min(100%,var(--image-width,780px));max-height:480px;object-fit:contain}
-.ticket blockquote,.notice,.image-note{margin:.8em 0;padding:.52em .8em;border-left:3px solid #8a9e85;background:#eff3ea}
-.ticket blockquote p{margin:.3em 0}
-.ticket .image-note{display:block;font-size:.88em}
-.ticket table{border-collapse:collapse;max-width:100%;margin:.65em auto}
-.ticket th,.ticket td{border:1px solid var(--line);padding:.25em .6em}
-.math-display{display:block;text-align:center;overflow-x:auto;margin:.65em 0;padding:.08em 0;break-inside:avoid}
-math{font-size:1.05em;font-family:"Cambria Math","STIX Two Math","DejaVu Math TeX Gyre",math}
-.math-fallback{font:inherit;white-space:pre-wrap}
-.variant{border-top:1px solid var(--line);margin-top:1em;padding-top:.45em}
-.variant summary{cursor:pointer;color:var(--ink);font-weight:650}
-html[data-view="compact"] .ticket{font-size:14px;line-height:1.34;padding:clamp(16px,3vw,31px)}
-html[data-view="compact"] .ticket h1{font-size:clamp(23px,3vw,33px)}
-html[data-view="compact"] .ticket p,html[data-view="compact"] .ticket ul,html[data-view="compact"] .ticket ol{margin:.38em 0}
-html[data-view="compact"] .ticket figure{margin:.5em 0}
-html[data-view="compact"] .ticket figure img{max-height:280px}
-html[data-view="compact"] .math-display{margin:.36em 0}
-[hidden]{display:none!important}
-@media(max-width:740px){
- .top-inner{padding:13px 15px}.shell{display:block;padding:13px 10px 24px}
- .nav{position:static;max-height:60vh;margin:8px 0 13px}
- .mobile-toc{display:inline-block}
- .nav:not([data-open]){display:none}
- .controls{gap:6px}.ticket{border-radius:10px}
+body { margin: 0; font: 16px/1.58 system-ui, -apple-system, "Segoe UI", sans-serif; }
+[hidden] { display: none !important; }
+a { color: var(--accent); text-underline-offset: .2em; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+button, select { font: inherit; }
+button:not(:disabled), select, summary { cursor: pointer; }
+
+.study-header .header-inner { min-height: 4.5rem; }
+.study-header .brand { color: var(--text); text-decoration: none; }
+.study-header .session-button { border-color: var(--line-selected); background: var(--surface-selected); }
+.study-header .theme-picker { margin-inline-start: auto; }
+.study-shell {
+  display: grid;
+  grid-template-columns: minmax(15rem, 19rem) minmax(0, 1fr);
+  align-items: start;
+  gap: 1.25rem;
+  width: min(calc(100% - 4rem), 76rem);
+  margin: 1.5rem auto 3rem;
 }
-@page{size:A4;margin:13mm 14mm}
-@media print{
- html,body{background:white!important;color:black!important}
- .top,.nav,.controls,.mobile-toc{display:none!important}
- .shell{display:block;padding:0;margin:0;max-width:none}
- .ticket,html[data-view="compact"] .ticket{padding:0;border:0;border-radius:0;font-size:11pt;line-height:1.38;background:white;color:black}
- .ticket header,.ticket h2,.ticket h3,.ticket h4,.ticket h5{break-after:avoid}
- .ticket h1{font-size:24pt}
- .ticket figure img{max-width:100%;max-height:100mm}
- .ticket p,.ticket li{orphans:2;widows:2}
- .math-display{overflow:visible;font-size:var(--print-scale,100%)}
- html[data-view="compact"] .ticket{font-size:9.5pt;line-height:1.23}
- html[data-view="compact"] .ticket h1{font-size:18pt}
- html[data-view="compact"] .ticket figure img{max-height:64mm}
+.study-shell main { min-width: 0; }
+.study-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .55rem;
+  margin-bottom: .9rem;
+}
+.study-heading p { color: var(--text); font-size: .96rem; font-weight: 650; }
+.study-term { display: block; color: var(--muted); font-size: .82rem; font-weight: 400; }
+.study-heading .action { min-height: 2.45rem; }
+.study-heading a.action, .ticket-pages a.action { text-decoration: none; }
+
+.nav {
+  position: sticky;
+  top: calc(var(--header-height) + 1rem);
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - var(--header-height) - 2rem);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--surface);
+}
+.nav-head {
+  padding: .9rem;
+  border-bottom: 1px solid var(--line);
+  overflow-y: auto;
+  flex-shrink: 0;
+  max-height: min(57dvh, 23rem);
+}
+.nav-head h2 { font-size: 1.08rem; margin-bottom: .65rem; }
+.nav-head .search-box { min-height: 2.8rem; width: 100%; margin-top: 0; padding-inline: .75rem; gap: .75rem; }
+.nav-head .search-box input { min-height: 2.7rem; font-size: .9rem; }
+.nav-head .search-box input::-webkit-search-cancel-button { appearance: auto; cursor: pointer; }
+.filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .4rem .55rem; margin-top: .65rem; }
+.category-filter { grid-column: 1 / -1; }
+.filters label { display: grid; gap: .1rem; min-width: 0; color: var(--muted); font-size: .76rem; }
+.filters select { width: 100%; min-height: 2.1rem; padding-block: .2rem; font-size: .82rem; }
+.study-summary { margin-top: .55rem; font-size: .79rem; }
+.study-summary progress { display: block; width: 100%; height: .45rem; accent-color: var(--accent); margin: .25rem 0 .45rem; }
+.study-summary p, .search-results { color: var(--muted); }
+.search-results { margin-top: .55rem; font-size: .8rem; }
+.legend summary { color: var(--accent); font-weight: 620; }
+.legend p { margin: .25em 0; }
+.toc { overflow: auto; min-height: 0; padding: .35rem .55rem .7rem; scrollbar-color: var(--line-control) transparent; }
+.toc h3 { margin: .55rem .42rem .28rem; color: var(--accent); font-size: .88rem; }
+.toc ul { margin: 0; padding: 0; list-style: none; }
+.toc li + li { margin-top: .12rem; }
+.toc a {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  gap: .38rem;
+  padding: .45rem .4rem;
+  border: 1px solid transparent;
+  border-radius: .55rem;
+  color: var(--text);
+  font-size: .86rem;
+  line-height: 1.35;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.toc a:hover { background: var(--surface-hover); }
+.toc a[aria-current="page"] { border-color: var(--line-control); background: var(--surface-selected); }
+.toc a:focus-visible { outline-offset: -2px; }
+.toc .index { color: var(--muted); text-align: right; padding-right: .25rem; font-variant-numeric: tabular-nums; }
+.toc a[aria-current="page"] .index, .learned-label { color: var(--accent); }
+.toc small { display: block; font-size: .76rem; margin-top: .15rem; }
+.mobile-toc { display: none; }
+
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; margin-bottom: .85rem; }
+.controls > label { color: var(--muted); font-size: .88rem; }
+.controls :is(button, select) { min-height: 2.55rem; }
+.controls .theme-picker { max-width: 100%; }
+#download-ticket { margin-inline-start: auto; }
+#download-status { flex-basis: 100%; color: var(--muted); font-size: .88rem; }
+.learned-toggle { display: inline-flex; align-items: center; gap: .55rem; }
+.switch-track {
+  display: inline-flex;
+  align-items: center;
+  width: 2.15rem;
+  height: 1.18rem;
+  padding: .13rem;
+  border-radius: 1rem;
+  color: var(--text);
+  background: var(--line-control);
+}
+.switch-track::after { width: .9rem; height: .9rem; border-radius: 50%; background: currentColor; content: ""; }
+.learned-toggle[aria-checked="true"] { border-color: var(--line-selected); color: var(--accent); }
+.learned-toggle[aria-checked="true"] .switch-track { justify-content: flex-end; color: var(--accent-ink); background: var(--accent); }
+
+.ticket {
+  min-width: 0;
+  padding: clamp(1.05rem, 3.5vw, 2.85rem);
+  border: 1px solid var(--line);
+  border-radius: 1.15rem;
+  background: var(--surface);
+  color: var(--answer-text);
+  overflow-wrap: anywhere;
+}
+.ticket header { padding-bottom: .9rem; margin-bottom: 1rem; border-bottom: 1px solid var(--line); }
+.ticket .label { margin: 0; color: var(--accent); font-size: .83em; font-weight: 650; }
+.ticket h1 {
+  margin: .25em 0 0;
+  color: var(--text);
+  font: 710 clamp(1.7rem, 3.8vw, 2.85rem)/1.08 system-ui, sans-serif;
+  letter-spacing: -.042em;
+}
+.ticket h1:focus-visible { outline-offset: .22rem; }
+.ticket :is(h2, h3, h4, h5) { margin: 1.13em 0 .4em; line-height: 1.25; color: var(--text); }
+.ticket h2 { font-size: 1.28em; }
+.ticket h3 { font-size: 1.12em; }
+.ticket :is(h4, h5) { font-size: 1em; }
+.ticket :is(p, ul, ol) { margin: .65em 0; }
+.ticket li + li { margin-top: .22em; }
+.ticket hr { border: 0; border-top: 1px solid var(--line); margin: 1.3em 0; }
+.ticket .notes-heading { margin-top: 0; color: var(--muted); font-size: .93rem; font-weight: 650; }
+.badges { display: flex; align-items: center; flex-wrap: wrap; gap: .3em; margin-top: .32em; line-height: 1; }
+.ticket header .badges { margin-top: .7em; }
+.kind { padding: .17em .24em; min-width: 1.55em; border: 1px solid var(--line-control); border-radius: .25rem; background: var(--surface-control); color: var(--accent); text-align: center; font-size: .77em; font-weight: 740; }
+.stars { color: var(--accent); font-size: .83em; letter-spacing: .09em; margin-inline-start: .15em; }
+.ticket :is(blockquote, .notice, .exam-note) { margin: .8em 0; padding: .6em .85em; border-left: 3px solid var(--line-selected); border-radius: 0 .55rem .55rem 0; background: var(--surface-input); }
+.ticket blockquote p { margin: .3em 0; }
+.exam-note .exam-note-title { color: var(--accent); font-weight: 700; }
+.exam-note > :first-child { margin-top: 0; }
+.exam-note > :last-child { margin-bottom: 0; }
+.ticket table { border-collapse: collapse; max-width: 100%; margin: .65em auto; }
+.ticket :is(th, td) { border: 1px solid var(--line-control); padding: .3em .55em; }
+.ticket th { color: var(--text); background: var(--surface-control); }
+.ticket .figure-row, .ticket .figure-text { display: contents; }
+.ticket figure { margin: 1em 0; text-align: center; break-inside: avoid; }
+.ticket figure img { display: block; max-width: min(100%, var(--image-width, 780px)); max-height: 480px; width: auto; height: auto; margin: auto; border-radius: .5rem; object-fit: contain; }
+.ticket figcaption { margin: .45em auto 0; color: var(--muted); font-size: .87em; line-height: 1.35; }
+.zoom-image { display: inline-block; max-width: min(100%, var(--image-width, 780px)); padding: 0; border: 0; border-radius: .5rem; background: transparent; vertical-align: top; cursor: zoom-in; }
+.zoom-image img { max-width: 100%; }
+.zoom-image:hover { box-shadow: 0 0 0 2px var(--accent); }
+.math-display { display: block; text-align: center; overflow-x: auto; margin: .65em 0; padding: .08em 0; break-inside: avoid; }
+math { font-size: 1.05em; font-family: "Cambria Math", "STIX Two Math", "DejaVu Math TeX Gyre", math; }
+.math-fallback { font: inherit; white-space: pre-wrap; }
+
+.ticket > .exam-answer, html[data-view="exam"] .ticket > :not(header, .notes-heading, .exam-answer, .ticket-additions) { display: none; }
+html[data-view="exam"] .ticket > .exam-answer { display: block; max-width: 76ch; margin-inline: auto; line-height: 1.55; }
+.exam-answer :is(.math-display, p) { margin-block: .7em; }
+.exam-answer .illustration img { max-height: 310px; }
+.ticket-additions { margin-top: 1.75em; padding-top: .9em; border-top: 1px solid var(--line-control); min-width: 0; }
+.ticket-additions h2 { margin-top: 0; color: var(--accent); }
+.ticket-additions .addition-source { font-size: .85em; color: var(--muted); margin-top: 1em; }
+.study-formula { text-align: center; overflow-x: auto; border: 1px solid var(--line); background: var(--surface-input); border-radius: .55rem; padding: .45em .65em; margin: .65em 0; font-size: 1.05em; break-inside: avoid; }
+
+.ticket-pages { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .55rem; padding: .85rem 0 0; }
+#next-ticket { margin-inline-start: auto; }
+#image-viewer { border: 1px solid var(--line-control); border-radius: .85rem; padding: .7rem; max-width: 96vw; max-height: 94vh; background: var(--surface); color: var(--text); }
+#image-viewer::backdrop { background: rgb(0 0 0 / 80%); }
+#image-viewer img { display: block; width: auto; height: auto; max-width: 90vw; max-height: 80vh; margin: auto; }
+.viewer-toolbar { display: flex; justify-content: flex-end; padding-bottom: .45rem; }
+
+@media (max-width: 48rem) {
+  .study-header .header-inner { min-height: 3.75rem; padding-bottom: 0; }
+  .study-shell { display: block; width: calc(100% - 2rem); margin-top: .95rem; }
+  .nav { position: static; max-height: 72dvh; margin: 0 0 .95rem; }
+  .nav:not([data-open]) { display: none; }
+  .mobile-toc { display: inline-block; margin-bottom: .8rem; }
+  .controls { gap: .4rem; }
+  #download-ticket { margin-inline-start: 0; }
+  .ticket { border-radius: .9rem; }
+}
+@media (max-width: 26rem) {
+  .study-shell { width: calc(100% - 1.25rem); }
+  .study-header .brand-area { gap: .4rem; }
+  .controls .action, .ticket-pages .action { padding-inline: .48rem; font-size: .85rem; }
+  .controls select { padding-inline: .5rem 1.65rem; font-size: .85rem; }
 }
 
-button, select, summary { cursor:pointer }
-button:disabled { opacity:.55; cursor:default }
-.toc { min-height:0 }
-.toc a.missing { box-shadow:inset 2px 0 #b6c0b9 }
-.toc a.missing[aria-current="page"] { box-shadow:inset 3px 0 var(--focus) }
-.missing-badge { width:max-content; max-width:100%; border-radius:4px; background:#e9ede8; padding:2px 6px }
-.ticket.missing { border-style:dashed }
-.filters { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:9px }
-.filters label { display:grid; min-width:0; font-size:.75rem; color:var(--muted) }
-.filters select { width:100%; border:1px solid #aebdaf; border-radius:6px; padding:4px; color:var(--ink); background:white; font-size:.8rem }
-.study-summary { margin-top:9px; color:var(--ink); font-size:.8rem }
-.study-summary p { margin:0 0 2px }
-.study-summary progress { display:block; width:100%; height:.45rem; accent-color:var(--focus); margin:5px 0 }
-.legend { margin-top:6px; overflow:auto; max-height:105px }
-.legend summary { font-weight:650 }
-.legend p { margin:.25em 0; color:var(--muted) }
-.badges { display:flex; align-items:center; flex-wrap:wrap; gap:.3em; color:var(--ink); margin-top:.32em; line-height:1 }
-.kind { background:#e5eee4; border:1px solid #c9dbcd; border-radius:4px; min-width:1.55em; padding:.17em .24em; text-align:center; font-size:.77em; font-weight:750 }
-.stars { color:#1b513d; font-size:.88em; letter-spacing:.09em; margin-left:.15em }
-.ticket header .badges { margin-top:.7em }
-.toc .learned-label { font-weight:650; color:#1b513d }
-.learned-toggle { display:inline-flex; align-items:center; gap:8px }
-.switch-track { display:inline-flex; align-items:center; width:34px; height:19px; border-radius:20px; background:#69786e; padding:2px }
-.switch-track::after { content:""; display:block; width:15px; height:15px; border-radius:50%; background:white }
-.learned-toggle[aria-checked="true"] .switch-track { background:#256347; justify-content:flex-end }
-.ticket-pages { display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; padding:14px 3px 0 }
-#next-ticket { margin-left:auto }
-#image-viewer { border:1px solid var(--line); border-radius:12px; padding:10px; max-width:96vw; max-height:94vh; background:var(--paper) }
-#image-viewer::backdrop { background:#111e19cc }
-#image-viewer img { display:block; width:auto; height:auto; max-width:90vw; max-height:80vh; margin:auto }
-.viewer-toolbar { display:flex; justify-content:flex-end; padding-bottom:7px }
-.viewer-toolbar button { border:1px solid #aebdaf; border-radius:6px; background:white; color:var(--ink); padding:4px 10px }
-.ticket .illustration img { width:auto; height:auto; cursor:zoom-in }
-.ticket .figure-row, .ticket .figure-text { display:contents }
-
-html[data-view="dense"] .ticket { font-size:13px; line-height:1.32; padding:clamp(13px,2.1vw,25px) }
-html[data-view="dense"] .ticket h1 { font-size:clamp(21px,2.9vw,30px) }
-html[data-view="dense"] .ticket header { padding-bottom:.48em; margin-bottom:.62em }
-html[data-view="dense"] .ticket :is(h2,h3,h4,h5) { margin:.85em 0 .28em }
-html[data-view="dense"] .ticket :is(p,ul,ol,figure,.math-display) { margin:.34em 0 }
-html[data-view="dense"] .ticket figure img { max-height:260px }
-html[data-view="dense"] .ticket blockquote { margin:.5em 0; padding:.32em .6em }
-html[data-view="dense"] .ticket hr { margin:.75em 0 }
-@media screen and (min-width:880px), print {
-  html:is([data-view="compact"],[data-view="dense"]) .ticket .figure-row {
-    display:grid; grid-template-columns:minmax(0, 40fr) minmax(0, 60fr);
-    gap:0 14px; align-items:center; margin:.48em 0; break-inside:avoid;
-  }
-  html:is([data-view="compact"],[data-view="dense"]) .ticket .figure-row.text-first {
-    grid-template-columns:minmax(0,60fr) minmax(0,40fr);
-  }
-  html[data-view="dense"] .ticket .figure-row { gap:0 10px; margin:.34em 0 }
-  html:is([data-view="compact"],[data-view="dense"]) .ticket .figure-text { display:block; min-width:0 }
-  html:is([data-view="compact"],[data-view="dense"]) .ticket .figure-row > figure { margin:0 }
-}
-@media (max-width:740px) {
-  .nav { max-height:74vh }
-  .controls button:last-child { margin-left:0 }
-  .ticket-pages { font-size:.9rem }
-}
+.export-document { padding: clamp(.55rem, 2vw, 1.5rem); background: var(--background); }
+.export-document .ticket { max-width: 68rem; margin: auto; }
+@page { size: A4; margin: 13mm 14mm; }
 @media print {
-  .ticket-pages, #image-viewer, .ticket header .badges { display:none !important }
-  html[data-view="dense"] .ticket { font-size:9pt; line-height:1.2; padding:0 }
-  html[data-view="dense"] .ticket h1 { font-size:17pt }
-  html[data-view="dense"] .ticket figure img { max-height:58mm }
-  .ticket .math-display { font-size:var(--print-scale,100%); overflow:visible }
-  html:is([data-view="compact"],[data-view="dense"]) .ticket .figure-row figure img { max-height:52mm }
+  html { color-scheme: light !important; }
+  html, body, .ticket { background: white !important; color: black !important; }
+  .study-header, .nav, .study-heading, .controls, .mobile-toc, .ticket-pages, #image-viewer, .ticket header .badges { display: none !important; }
+  .study-shell { display: block; width: auto; margin: 0; }
+  body.export-document, .ticket { padding: 0; }
+  .ticket { border: 0; border-radius: 0; font-size: 11pt; line-height: 1.38; }
+  .ticket :is(header, h2, h3, h4, h5) { break-after: avoid; }
+  .ticket :is(.label, h1, h2, h3, h4, h5, a, .addition-source, .exam-note-title, figcaption, th) { color: black; }
+  .ticket :is(.exam-note, .notice, blockquote, .study-formula, th) { background: white; }
+  .ticket :is(header, .ticket-additions, blockquote, .exam-note, hr, th, td, .study-formula) { border-color: #9aa2a6; }
+  .ticket h1 { font-size: 23pt; }
+  .ticket figure img { max-width: 100%; max-height: 100mm; }
+  .ticket p, .ticket li { orphans: 2; widows: 2; }
+  .ticket .math-display { font-size: var(--print-scale, 100%); overflow: visible; }
+  html[data-view="exam"] .ticket { font-size: 10.5pt; line-height: 1.36; }
+  html[data-view="exam"] .exam-answer { max-width: none; line-height: inherit; }
+  .exam-answer .illustration img { max-height: 70mm; }
+  .zoom-image:hover { box-shadow: none; }
 }
-.zoom-image { display:inline-block; max-width:min(100%,var(--image-width,780px)); padding:0; border:0; background:none; vertical-align:top; cursor:zoom-in }
-.ticket .zoom-image img { max-width:100%; border-radius:3px }
-.zoom-image:hover { box-shadow:0 0 0 2px var(--focus); border-radius:3px }
-.ticket h1:focus:not(:focus-visible) { outline:none }
-@media print {
-  .zoom-image, .zoom-image:hover { box-shadow:none }
-}
-
-.controls #download-ticket { margin-left:auto; background:var(--ink); color:white; border-color:var(--ink) }
-.controls #print { margin-left:0; background:var(--paper); color:var(--ink); border-color:#aebdaf }
-@media screen and (max-width:740px) { .controls #download-ticket { margin-left:0 } }
-@media screen {
-  .export-document { padding:clamp(8px,2vw,24px) }
-  .export-document .ticket { max-width:1100px; margin:auto }
-}
-.export-document .illustration img { cursor:auto }
-@media print {
-  .export-document .ticket { margin:0; max-width:none }
-}
-
-.ticket > .exam-answer { display:none }
-html[data-view="exam"] .ticket:not(.missing) > :not(header,.exam-answer,.notes-heading,.ticket-additions) { display:none }
-html[data-view="exam"] .ticket > .exam-answer { display:block }
-html[data-view="exam"] .exam-answer { max-width:76ch; margin-inline:auto; line-height:1.55 }
-.exam-answer p { margin:.74em 0 }
-.exam-answer .math-display { margin:.62em 0 }
-.exam-answer figure { margin:1em auto }
-.exam-answer .illustration img { width:auto; max-height:310px; object-fit:contain }
-@media print {
-  html[data-view="exam"] .ticket { font-size:10.5pt; line-height:1.36 }
-  html[data-view="exam"] .exam-answer { max-width:none; line-height:inherit }
-  .exam-answer .illustration img { max-height:70mm }
-}
-
-.exam-note { padding:.65em .9em; margin:1em 0; border-left:3px solid #6c947a; background:#eef4ee; border-radius:0 6px 6px 0 }
-.exam-note .exam-note-title { font-weight:700; color:#204633 }
-.exam-note > :first-child { margin-top:0 }
-.exam-note > :last-child { margin-bottom:0 }
-@media print { .exam-note { background:transparent; break-inside:avoid } }
-
-article.ticket .illustration img { object-fit:contain }
-article.ticket .illustration figcaption { margin:.45em auto 0; font-size:.9em; line-height:1.35 }
-
-.top-inner { gap:8px 18px }
-.back-to-test { border:1px solid #85a698; border-radius:8px; padding:5px 11px; color:#f6faf3; text-decoration:none }
-.back-to-test:hover { background:#29584a }
-.back-to-test:focus-visible { outline-color:white }
-.visually-hidden { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; border:0 }
-.category-filter { grid-column:1 / -1 }
-.search-results { margin:8px 0 0; color:var(--muted); font-size:.8rem }
-#download-status { margin:0; flex-basis:100%; color:var(--muted); font-size:.85rem }
-.ticket .notes-heading { margin-top:0; color:var(--muted); font:650 .92rem/1.3 system-ui,sans-serif }
-.ticket-additions { margin-top:1.75em; padding-top:.8em; border-top:1px solid var(--line); min-width:0 }
-.ticket-additions h2 { margin-top:0 }
-.ticket-additions .addition-source { font-size:.85em; color:var(--muted); margin-top:1em }
-.study-formula { text-align:center; overflow-x:auto; background:var(--soft); border-radius:7px; padding:.45em .65em; margin:.65em 0; font-size:1.05em; break-inside:avoid }
-@media(max-width:740px) { .nav { max-height:77vh } .mobile-toc { margin-bottom:8px } }
-@media print { .study-formula { background:white } }
 </style>
-<meta name="robots" content="noindex, nofollow"><meta name="description" content="Конспект по физике, экзаменационные билеты и дополнения по пособиям Коваленко."><script src="./guide.js" defer></script></head>
+<meta name="robots" content="noindex, nofollow"><meta name="description" content="Конспект по физике, экзаменационные билеты и дополнения по пособиям Коваленко."><script src="./guide.js?v=68fb5c25d5db" defer></script></head>
 <body>
-<header class="top"><div class="top-inner"><div class="brand">Физика · Экзаменационные билеты</div><div class="term">1-й семестр · 2026–2027</div><a href="../index.html" class="back-to-test">К тестам</a></div></header>
-<noscript><p class="search-results">Для поиска и переключения билетов нужен JavaScript.</p></noscript><div class="shell">
-<button class="mobile-toc" type="button" aria-expanded="false" aria-controls="navigation">Темы и поиск</button>
+<header class="site-header study-header">
+  <div class="shell header-inner">
+    <div class="brand-area">
+      <a class="brand" href="../index.html" aria-label="Physics. Test">
+        <span class="brand-mark" aria-hidden="true"><i></i></span>
+        <span>Physics<span class="brand-period">.</span> Test</span>
+      </a>
+      <span class="action session-button" aria-current="page">Сессия</span>
+    </div>
+    <div class="theme-picker">
+        <label class="visually-hidden" for="theme">Цвет темы</label>
+        <select id="theme">
+          <option value="green">Зелёная</option>
+          <option value="red">Чёрно-красная</option>
+          <option value="sea">Морская</option>
+        </select>
+      </div>
+  </div>
+</header>
+<noscript><p class="search-results">Для поиска и переключения билетов нужен JavaScript.</p></noscript><div class="study-shell">
+<button class="action mobile-toc" type="button" aria-expanded="false" aria-controls="navigation">Темы и поиск</button>
 <nav id="navigation" class="nav" aria-label="Оглавление">
-<div class="nav-head"><h2>Оглавление</h2><label for="query" class="visually-hidden">Тема или номер билета</label><input id="query" type="search" aria-label="Поиск по номерам и темам" placeholder="Например, законы Ньютона" autocomplete="off" aria-describedby="search-results"><div class="filters">
-  <label class="category-filter">Категория<select id="filter-category"><option value="">Все разделы</option><option value="Механика">Механика</option><option value="Колебания и волны">Колебания и волны</option><option value="Электричество">Электричество</option></select></label><label>Статус <select id="filter-status"><option value="all">Все билеты</option><option value="unlearned">К изучению</option><option value="learned">Выученные</option></select></label>
-  <label>Сложность <select id="filter-difficulty"><option value="">Любая</option><option value="1">★ Лёгкие</option><option value="2">★★ Средние</option><option value="3">★★★ Сложные</option></select></label>
+<div class="nav-head"><h2>Оглавление</h2><label for="query" class="visually-hidden">Тема или номер билета</label><div class="search-box"><span class="search-icon" aria-hidden="true"></span><input id="query" type="search" aria-label="Поиск по номерам и темам" placeholder="Например, законы Ньютона" autocomplete="off" aria-describedby="search-results"></div><div class="filters">
+  <label class="category-filter">Категория<span class="theme-picker"><select id="filter-category"><option value="">Все разделы</option><option value="Механика">Механика</option><option value="Колебания и волны">Колебания и волны</option><option value="Электричество">Электричество</option></select></span></label><label>Статус <span class="theme-picker"><select id="filter-status"><option value="all">Все билеты</option><option value="unlearned">К изучению</option><option value="learned">Выученные</option></select></span></label>
+  <label>Сложность <span class="theme-picker"><select id="filter-difficulty"><option value="">Любая</option><option value="1">★ Лёгкие</option><option value="2">★★ Средние</option><option value="3">★★★ Сложные</option></select></span></label>
 </div><p id="search-results" role="status" class="search-results"></p><div class="study-summary">
   <p id="progress-label" aria-live="polite">Выучено 0 из 63</p>
   <progress id="progress" value="0" max="63" aria-labelledby="progress-label"></progress>
@@ -234,12 +264,16 @@ article.ticket .illustration figcaption { margin:.45em auto 0; font-size:.9em; l
 <div class="toc" id="toc"><p id="no-results" hidden class="search-results">Темы не найдены. Проверьте запрос или фильтры.</p><section data-category="Механика"><h3>Механика</h3><ul><li><a href="#b1" data-title="Кинематика материальной точки" data-types="ФТ" data-stars="1" data-category="Механика"><span class="index">1</span> <span>Кинематика материальной точки<span class="badges"><span class="kind" role="img" title="фото тетради или доски" aria-label="фото тетради или доски">Ф</span><span class="kind" role="img" title="текст и набранные формулы" aria-label="текст и набранные формулы">Т</span><span class="stars" role="img" title="Лёгкий · 1 из 3" aria-label="Лёгкий · 1 из 3">★</span></span><small class="learned-label" hidden="">✓ Выучен</small></span></a></li><li><a href="#b2" data-title="Криволинейное движение материальной точки" data-types="ФТ" data-stars="1" data-category="Механика"><span class="index">2</span> <span>Криволинейное движение материальной точки<span class="badges"><span class="kind" role="img" title="фото тетради или доски" aria-label="фото тетради или доски">Ф</span><span class="kind" role="img" title="текст и набранные формулы" aria-label="текст и набранные формулы">Т</span><span class="stars" role="img" title="Лёгкий · 1 из 3" aria-label="Лёгкий · 1 из 3">★</span></span><small class="learned-label" hidden="">✓ Выучен</small></span></a></li><li><a href="#b3" data-title="Кинематика абсолютно твердого тела" data-types="ФТ" data-stars="1" data-category="Механика"><span class="index">3</span> <span>Кинематика абсолютно твердого тела<span class="badges"><span class="kind" role="img" title="фото тетради или доски" aria-label="фото тетради или доски">Ф</span><span class="kind" role="img" title="текст и набранные формулы" aria-label="текст и набранные формулы">Т</span><span class="stars" role="img" title="Лёгкий · 1 из 3" aria-label="Лёгкий · 1 из 3">★</span></span><small class="learned-label" hidden="">✓ Выучен</small></span></a></li><li><a href="#b4" data-title="Связь линейных и угловых величин" data-types="Ф" data-stars="1" data-category="Механика"><span class="index">4</span> <span>Связь линейных и угловых величин<span class="badges"><span class="kind" role="img" title="фото тетради или доски" aria-label="фото тетради или доски">Ф</span><span class="stars" role="img" title="Лёгкий · 1 из 3" aria-label="Лёгкий · 1 из 3">★</span></span><small class="learned-label" hidden="">✓ Выучен</small></span></a></li><li><a href="#b5" data-title="Обобщенные координаты и степени свободы" data-types="Т" data-stars="1" data-category="Механика"><span class="index">5</span> <span>Обобщенные координаты и степени свободы<span class="badges"><span class="kind" role="img" title="текст и набранные формулы" aria-label="текст и набранные формулы">Т</span><span class="stars" role="img" title="Лёгкий · 1 из 3" aria-label="Лёгкий · 1 из 3">★</span></span><small class="learned-label" hidden="">✓ Выучен</small></span></a></li><li><a href="#b6" data-title="Основная задача кинематики" data-types="Ф" data-stars="1" data-category="Механика"><span class="index">6</span> <span>Основная задача кинематики<span class="badges"><span class="kind" role="img" title="фото тетради или доски" aria-label="фото тетради или доски">Ф</span><span class="stars" role="img" title="Лёгкий · 1 из 3" aria-label="Лёгкий · 1 из 3">★</span></span><small class="learned-label" hidden="">✓ Выучен</small></span></a></li><li><a href="#b7" data-title="Законы Ньютона" data-types="Т" data-stars="1" data-category="Механика"><span class="index">7</span> <span>Законы Ньютона<span class="badges"><span class="kind" role="img" title="текст и набранные формулы" aria-label="текст и набранные формулы">Т</span><span class="stars" role="img" title="Лёгкий · 1 из 3" aria-label="Лёгкий · 1 из 3">★</span></span><small class="learned-label" hidden="">✓ Выучен</small></span></a></li><li><a href="#b8" data-title="Законы движения планет и закон всемирного тяготения. Инертная и гравитационная массы" data-types="ФТ" data-stars="2" data-category="Механика"><span class="index">8</span> <span>Законы движения планет и закон всемирного тяготения. Инертная и гравитационная массы<span class="badges"><span class="kind" role="img" title="фото тетради или доски" aria-label="фото тетради или доски">Ф</span><span class="kind" role="img" title="текст и набранные формулы" aria-label="текст и набранные формулы">Т</span><span class="stars" role="img" title="Средний · 2 из 3" aria-label="Средний · 2 из 3">★★</span></span><small class="learned-label" hidden="">✓ Выучен</small></span></a></li><li><a href="#b9" data-title="Закон сохранения импульса" data-types="Т" data-stars="1" data-category="Механика"><span class="index">9</span> <span>Закон сохранения импульса<span class="badges"><span class="kind" role="img" title="текст и набранные формулы" aria-label="текст и набранные формулы">Т</span><span class="stars" role="img" title="Лёгкий · 1 из 3" aria-label="Лёгкий · 1 из 3">★</span></span><small class="learned-label" hidden="">✓ Выучен</small></span></a></li><li><a href="#b10" data-title="Теорема о движении центра масс" data-types="ФТ" data-stars="1" data-category="Механика"><span class="index">10</span> <span>Теорема о движении центра масс<span class="badges"><span class="kind" role="img" title="фото тетради или доски" aria-label="фото тетради или доски">Ф</span><span class="kind" role="img" title="текст и набранные формулы" aria-label="текст и набранные формулы">Т</span><span class="stars" role="img" title="Лёгкий · 1 из 3" aria-label="Лёгкий · 1 из 3">★</span></span><small class="learned-label" hidden="">✓ Выучен</small></span></a></li><li><a href="#b11" data-title="Момент импульса и момент силы" data-types="Ф" data-stars="1" data-category="Механика"><span class="index">11</span> <span>Момент импульса и момент силы<span class="badges"><span class="kind" role="img" title="фото тетради или доски" aria-label="фото тетради или доски">Ф</span><span class="stars" role="img" title="Лёгкий · 1 из 3" aria-label="Лёгкий · 1 из 3">★</span></span><small class="learned-label" hidden="">✓ Выучен</small></span></a></li><li><a href="#b12" data-title="Уравнение моментов. Закон сохранения момента импульса" data-types="Т" data-stars="1" data-category="Механика"><span class="index">12</span> <span>Уравнение моментов. Закон сохранения момента импульса<span class="badges"><span class="kind" role="img" title="текст и набранные формулы" aria-label="текст и набранные формулы">Т</span><span class="stars" role="img" title="Лёгкий · 1 из 3" aria-label="Лёгкий · 1 из 3">★</span></span><small class="learned-label" hidden="">✓ Выучен</small></span></a></li><li><a href="#b13" data-title="Механическая работа, мощность и кинетическая энергия" data-types="ФТ" data-stars="1" data-category="Механика"><span class="index">13</span> <span>Механическая работа, мощность и кинетическая энергия<span class="badges"><span class="kind" role="img" title="фото тетради или доски" aria-label="фото тетради или доски">Ф</span><span class="kind" role="img" title="текст и набранные формулы" aria-label="текст и набранные формулы">Т</span><span class="stars" role="img" title="Лёгкий · 1 из 3" aria-label="Лёгкий · 1 из 3">★</span></span><small class="learned-label" hidden="">✓ Выучен</small></span></a></li><li><a href="#b14" data-title="Потенциальные и непотенциальные силы" data-types="ФТ" data-stars="1" data-category="Механика"><span class="index">14</span> <span>Потенциальные и непотенциальные силы<span class="badges"><span class="kind" role="img" title="фото тетради или доски" aria-label="фото тетради или доски">Ф</span><span class="kind" role="img" title="текст и набранные формулы" aria-label="текст и набранные формулы">Т</span><span class="stars" role="img" title="Лёгкий · 1 из 3" aria-label="Лёгкий · 1 из 3">★</span></span><small class="learned-label" hidden="">✓ Выучен</small></span></a></li><li><a href="#b15" data-title="Потенциальная энергия, закон сохранения механической энергии" data-types="ФТ" data-stars="1" data-category="Механика"><span class="index">15</span> <span>Потенциальная энергия, закон сохранения механической энергии<span class="badges"><span class="kind" role="img" title="фото тетради или доски" aria-label="фото тетради или доски">Ф</span><span class="kind" role="img" title="текст и набранные формулы" aria-label="текст и набранные формулы">Т</span><span class="stars" role="img" title="Лёгкий · 1 из 3" aria-label="Лёгкий · 1 из 3">★</span></span><small class="learned-label" hidden="">✓ Выучен</small></span></a></li><li><a href="#b16" data-title="Момент инерции, теорема Штейнера" data-types="Ф" data-stars="1" data-category="Механика"><span class="index">16</span> <span>Момент инерции, теорема Штейнера<span class="badges"><span class="kind" role="img" title="фото тетради или доски" aria-label="фото тетради или доски">Ф</span><span class="stars" role="img" title="Лёгкий · 1 из 3" aria-label="Лёгкий · 1 из 3">★</span></span><small class="learned-label" hidden="">✓ Выучен</small></span></a></li><li><a href="#b17" data-title="Момент импульса абсолютно твердого тела" data-types="Т" data-stars="2" data-category="Механика"><span class="index">17</span> <span>Момент импульса абсолютно твердого тела<span class="badges"><span class="kind" role="img" title="текст и набранные формулы" aria-label="текст и набранные формулы">Т</span><span class="stars" role="img" title="Средний · 2 из 3" aria-label="Средний · 2 из 3">★★</span></span><small class="learned-label" hidden="">✓ Выучен</small></span></a></li><li><a href="#b18" data-title="Уравнения динамики и статики абсолютно твёрдого тела" data-types="Т" data-stars="2" data-category="Механика"><span class="index">18</span> <span>Уравнения динамики и статики абсолютно твёрдого тела<span class="badges"><span class="kind" role="img" title="текст и набранные формулы" aria-label="текст и набранные формулы">Т</span><span class="stars" role="img" title="Средний · 2 из 3" aria-label="Средний · 2 из 3">★★</span></span><small class="learned-label" hidden="">✓ Выучен</small></span></a></li><li><a href="#b19" data-title="Кинетическая энергия, работа и мощность вращения абсолютно твёрдого тела" data-types="ФТ" data-stars="2" data-category="Механика"><span class="index">19</span> <span>Кинетическая энергия, работа и мощность вращения абсолютно твёрдого тела<span class="badges"><span class="kind" role="img" title="фото тетради или доски" aria-label="фото тетради или доски">Ф</span><span class="kind" role="img" title="текст и набранные формулы" aria-label="текст и набранные формулы">Т</span><span class="stars" role="img" title="Средний · 2 из 3" aria-label="Средний · 2 из 3">★★</span></span><small class="learned-label" hidden="">✓ Выучен</small></span></a></li><li><a href="#b19,5" data-title="Сравнение формул для поступательного и вращательного движения" data-types="Ф" data-stars="1" data-category="Механика"><span class="index">19,5</span> <span>Сравнение формул для поступательного и вращательного движения<small>Дополнительная тема</small><span class="badges"><span class="kind" role="img" title="фото тетради или доски" aria-label="фото тетради или доски">Ф</span><span class="stars" role="img" title="Лёгкий · 1 из 3" aria-label="Лёгкий · 1 из 3">★</span></span><small class="learned-label" hidden="">✓ Выучен</small></span></a></li><li><a href="#b20" data-title="Движение в неинерциальных системах отсчёта" data-types="ФТ" data-stars="2" data-category="Механика"><span class="index">20</span> <span>Движение в неинерциальных системах отсчёта<span class="badges"><span class="kind" role="img" title="фото тетради или доски" aria-label="фото тетради или доски">Ф</span><span class="kind" role="img" title="текст и набранные формулы" aria-label="текст и набранные формулы">Т</span><span class="stars" role="img" title="Средний · 2 из 3" aria-label="Средний · 2 из 3">★★</span></span><small class="learned-label" hidden="">✓ Выучен</small></span></a></li><li><a href="#b21" data-title="Классическая теория относительности Галилея" data-types="Т" data-stars="1" data-category="Механика"><span class="index">21</span> <span>Классическая теория относительности Галилея<span class="badges"><span class="kind" role="img" title="текст и набранные формулы" aria-label="текст и набранные формулы">Т</span><span class="stars" role="img" title="Лёгкий · 1 из 3" aria-label="Лёгкий · 1 из 3">★</span></span><small class="learned-label" hidden="">✓ Выучен</small></span></a></li><li><a href="#b22" data-title="Экспериментальные основания специальной теории относительности. Аберрации звезд" data-types="Т" data-stars="2" data-category="Механика"><span class="index">22</span> <span>Экспериментальные основания специальной теории относительности. Аберрации звезд<span class="badges"><span class="kind" role="img" title="текст и набранные формулы" aria-label="текст и набранные формулы">Т</span><span class="stars" role="img" title="Средний · 2 из 3" aria-label="Средний · 2 из 3">★★</span></span><small class="learned-label" hidden="">✓ Выучен</small></span></a></li><li><a href="#b23" data-title="Постулаты Эйнштейна, преобразования Лоренца" data-types="Т" data-stars="1" data-category="Механика"><span class="index">23</span> <span>Постулаты Эйнштейна, преобразования Лоренца<span class="badges"><span class="kind" role="img" title="текст и набранные формулы" aria-label="текст и набранные формулы">Т</span><span class="stars" role="img" title="Лёгкий · 1 из 3" aria-label="Лёгкий · 1 из 3">★</span></span><small class="learned-label" hidden="">✓ Выучен</small></span></a></li><li><a href="#b24" data-title="Следствия из преобразований Лоренца" data-types="Т" data-stars="3" data-category="Механика"><span class="index">24</span> <span>Следствия из преобразований Лоренца<span class="badges"><span class="kind" role="img" title="текст и набранные формулы" aria-label="текст и набранные формулы">Т</span><span class="stars" role="img" title="Сложный · 3 из 3" aria-label="Сложный · 3 из 3">★★★</span></span><small class="learned-label" hidden="">✓ Выучен</small></span></a></li><li><a href="#b25" data-title="Релятивистский закон сложения скоростей" data-types="Т" data-stars="2" data-category="Механика"><span class="index">25</span> <span>Релятивистский закон сложения скоростей<span class="badges"><span class="kind" role="img" title="текст и набранные формулы" aria-label="текст и набранные формулы">Т</span><span class="stars" role="img" title="Средний · 2 из 3" aria-label="Средний · 2 из 3">★★</span></span><small class="learned-label" hidden="">✓ Выучен</small></span></a></li><li><a href="#b26" data-title="Интервал между событиями" data-types="Т" data-stars="2" data-category="Механика"><span class="index">26</span> <span>Интервал между событиями<span class="badges"><span class="kind" role="img" title="текст и набранные формулы" aria-label="текст и набранные формулы">Т</span><span class="stars" role="img" title="Средний · 2 из 3" aria-label="Средний · 2 из 3">★★</span></span><small class="learned-label" hidden="">✓ Выучен</small></span></a></li><li><a href="#b27" data-title="Релятивистская динамика" data-types="Т" data-stars="3" data-category="Механика"><span class="index">27</span> <span>Релятивистская динамика<span class="badges"><span class="kind" role="img" title="текст и набранные формулы" aria-label="текст и набранные формулы">Т</span><span class="stars" role="img" title="Сложный · 3 из 3" aria-label="Сложный · 3 из 3">★★★</span></span><small class="learned-label" hidden="">✓ Выучен</small></span></a></li><li><a href="#b28" data-title="Инварианты теории относительности" data-types="Т" data-stars="2" data-category="Механика"><span class="index">28</span> <span>Инварианты теории относительности<span class="badges"><span class="kind" role="img" title="текст и набранные формулы" aria-label="текст и набранные формулы">Т</span><span class="stars" role="img" title="Средний · 2 из 3" aria-label="Средний · 2 из 3">★★</span></span><small class="learned-label" hidden="">✓ Выучен</small></span></a></li><li><a href="#b28,5" data-title="Принцип эквивалентности. Общая теория относительности (ОТО)" data-types="Т" data-stars="2" data-category="Механика"><span class="index">28,5</span> <span>Принцип эквивалентности. Общая теория относительности (ОТО)<small>Дополнительная тема</small><span class="badges"><span class="kind" role="img" title="текст и набранные формулы" aria-label="текст и набранные формулы">Т</span><span class="stars" role="img" title="Средний · 2 из 3" aria-label="Средний · 2 из 3">★★</span></span><small class="learned-label" hidden="">✓ Выучен</small></span></a></li></ul></section><section data-category="Колебания и волны"><h3>Колебания и волны</h3><ul><li><a href="#b29" data-title="Дифференциальное уравнение гармонических колебаний и его решение" data-types="Т" data-stars="2" data-category="Колебания и волны"><span class="index">29</span> <span>Дифференциальное уравнение гармонических колебаний и его решение<span class="badges"><span class="kind" role="img" title="текст и набранные формулы" aria-label="текст и набранные формулы">Т</span><span class="stars" role="img" title="Средний · 2 из 3" aria-label="Средний · 2 из 3">★★</span></span><small class="learned-label" hidden="">✓ Выучен</small></span></a></li><li><a href="#b29,5" data-title="Условия возникновения гармонических колебаний" data-types="ТР" data-stars="2" data-category="Колебания и волны"><span class="index">29,5</span> <span>Условия возникновения гармонических колебаний<small>Дополнительная тема</small><span class="badges"><span class="kind" role="img" title="текст и набранные формулы" aria-label="текст и набранные формулы">Т</span><span class="kind" role="img" title="схемы и графики" aria-label="схемы и графики">Р</span><span class="stars" role="img" title="Средний · 2 из 3" aria-label="Средний · 2 из 3">★★</span></span><small class="learned-label" hidden="">✓ Выучен</small></span></a></li><li><a href="#b30" data-title="Векторная диаграмма" data-types="ТР" data-stars="1" data-category="Колебания и волны"><span class="index">30</span> <span>Векторная диаграмма<span class="badges"><span class="kind" role="img" title="текст и набранные формулы" aria-label="текст и набранные формулы">Т</span><span class="kind" role="img" title="схемы и графики" aria-label="схемы и графики">Р</span><span class="stars" role="img" title="Лёгкий · 1 из 3" aria-label="Лёгкий · 1 из 3">★</span></span><small class="learned-label" hidden="">✓ Выучен</small></span></a></li><li><a href="#b31" data-title="Затухающие колебания" data-types="Т" data-stars="3" data-category="Колебания и волны"><span class="index">31</span> <span>Затухающие колебания<span class="badges"><span class="kind" role="img" title="текст и набранные формулы" aria-label="текст и набранные формулы">Т</span><span class="stars" role="img" title="Сложный · 3 из 3" aria-label="Сложный · 3 из 3">★★★</span></span><small class="learned-label" hidden="">✓ Выучен</small></span></a></li><li><a href="#b32" data-title="Вынужденные колебания. Резонанс" data-types="Т" data-stars="3" data-category="Колебания и волны"><span class="index">32</span> <span>Вынужденные колебания. Резонанс<span class="badges"><span class="kind" role="img" title="текст и набранные формулы" aria-label="текст и набранные формулы">Т</span><span class="stars" role="img" title="Сложный · 3 из 3" aria-label="Сложный · 3 из 3">★★★</span></span><small class="learned-label" hidden="">✓ Выучен</small></span></a></li><li><a href="#b33" data-title="Энергия гармонических колебаний" data-types="ФТ" data-stars="2" data-category="Колебания и волны"><span class="index">33</span> <span>Энергия гармонических колебаний<span class="badges"><span class="kind" role="img" title="фото тетради или доски" aria-label="фото тетради или доски">Ф</span><span class="kind" role="img" title="текст и набранные формулы" aria-label="текст и набранные формулы">Т</span><span class="stars" role="img" title="Средний · 2 из 3" aria-label="Средний · 2 из 3">★★</span></span><small class="learned-label" hidden="">✓ Выучен</small></span></a></li><li><a href="#b34" data-title="Физический и математический маятники" data-types="ТР" data-stars="2" data-category="Колебания и волны"><span class="index">34</span> <span>Физический и математический маятники<span class="badges"><span class="kind" role="img" title="текст и набранные формулы" aria-label="текст и набранные формулы">Т</span><span class="kind" role="img" title="схемы и графики" aria-label="схемы и графики">Р</span><span class="stars" role="img" title="Средний · 2 из 3" aria-label="Средний · 2 из 3">★★</span></span><small class="learned-label" hidden="">✓ Выучен</small></span></a></li><li><a href="#b35" data-title="Сложение колебаний одного направления с одинаковыми частотами" data-types="Т" data-stars="2" data-category="Колебания и волны"><span class="index">35</span> <span>Сложение колебаний одного направления с одинаковыми частотами<span class="badges"><span class="kind" role="img" title="текст и набранные формулы" aria-label="текст и набранные формулы">Т</span><span class="stars" role="img" title="Средний · 2 из 3" aria-label="Средний · 2 из 3">★★</span></span><small class="learned-label" hidden="">✓ Выучен</small></span></a></li><li><a href="#b36" data-title="Сложение взаимно перпендикулярных колебаний с одинаковыми частотами" data-types="ТР" data-stars="3" data-category="Колебания и волны"><span class="index">36</span> <span>Сложение взаимно перпендикулярных колебаний с одинаковыми частотами<span class="badges"><span class="kind" role="img" title="текст и набранные формулы" aria-label="текст и набранные формулы">Т</span><span class="kind" role="img" title="схемы и графики" aria-label="схемы и графики">Р</span><span class="stars" role="img" title="Сложный · 3 из 3" aria-label="Сложный · 3 из 3">★★★</span></span><small class="learned-label" hidden="">✓ Выучен</small></span></a></li><li><a href="#b37" data-title="Волны. Основные понятия и определения" data-types="Т" data-stars="1" data-category="Колебания и волны"><span class="index">37</span> <span>Волны. Основные понятия и определения<span class="badges"><span class="kind" role="img" title="текст и набранные формулы" aria-label="текст и набранные формулы">Т</span><span class="stars" role="img" title="Лёгкий · 1 из 3" aria-label="Лёгкий · 1 из 3">★</span></span><small class="learned-label" hidden="">✓ Выучен</small></span></a></li><li><a href="#b38" data-title="Уравнение бегущей волны" data-types="Т" data-stars="2" data-category="Колебания и волны"><span class="index">38</span> <span>Уравнение бегущей волны<span class="badges"><span class="kind" role="img" title="текст и набранные формулы" aria-label="текст и набранные формулы">Т</span><span class="stars" role="img" title="Средний · 2 из 3" aria-label="Средний · 2 из 3">★★</span></span><small class="learned-label" hidden="">✓ Выучен</small></span></a></li><li><a href="#b39" data-title="Интерференция волн от двух источников" data-types="Т" data-stars="2" data-category="Колебания и волны"><span class="index">39</span> <span>Интерференция волн от двух источников<span class="badges"><span class="kind" role="img" title="текст и набранные формулы" aria-label="текст и набранные формулы">Т</span><span class="stars" role="img" title="Средний · 2 из 3" aria-label="Средний · 2 из 3">★★</span></span><small class="learned-label" hidden="">✓ Выучен</small></span></a></li><li><a href="#b40" data-title="Дифракция волн. Принцип Гюйгенса" data-types="ФТ" data-stars="1" data-category="Колебания и волны"><span class="index">40</span> <span>Дифракция волн. Принцип Гюйгенса<span class="badges"><span class="kind" role="img" title="фото тетради или доски" aria-label="фото тетради или доски">Ф</span><span class="kind" role="img" title="текст и набранные формулы" aria-label="текст и набранные формулы">Т</span><span class="stars" role="img" title="Лёгкий · 1 из 3" aria-label="Лёгкий · 1 из 3">★</span></span><small class="learned-label" hidden="">✓ Выучен</small></span></a></li><li><a href="#b41" data-title="Групповая скорость. Дисперсия волн" data-types="Т" data-stars="3" data-category="Колебания и волны"><span class="index">41</span> <span>Групповая скорость. Дисперсия волн<span class="badges"><span class="kind" role="img" title="текст и набранные формулы" aria-label="текст и набранные формулы">Т</span><span class="stars" role="img" title="Сложный · 3 из 3" aria-label="Сложный · 3 из 3">★★★</span></span><small class="learned-label" hidden="">✓ Выучен</small></span></a></li><li><a href="#b42" data-title="Стоячие волны" data-types="Т" data-stars="2" data-category="Колебания и волны"><span class="index">42</span> <span>Стоячие волны<span class="badges"><span class="kind" role="img" title="текст и набранные формулы" aria-label="текст и набранные формулы">Т</span><span class="stars" role="img" title="Средний · 2 из 3" aria-label="Средний · 2 из 3">★★</span></span><small class="learned-label" hidden="">✓ Выучен</small></span></a></li><li><a href="#b43" data-title="Волновое уравнение" data-types="Т" data-stars="3" data-category="Колебания и волны"><span class="index">43</span> <span>Волновое уравнение<span class="badges"><span class="kind" role="img" title="текст и набранные формулы" aria-label="текст и набранные формулы">Т</span><span class="stars" role="img" title="Сложный · 3 из 3" aria-label="Сложный · 3 из 3">★★★</span></span><small class="learned-label" hidden="">✓ Выучен</small></span></a></li><li><a href="#b43,5" data-title="Скорость волны в натянутой струне" data-types="Т" data-stars="3" data-category="Колебания и волны"><span class="index">43,5</span> <span>Скорость волны в натянутой струне<small>Дополнительная тема</small><span class="badges"><span class="kind" role="img" title="текст и набранные формулы" aria-label="текст и набранные формулы">Т</span><span class="stars" role="img" title="Сложный · 3 из 3" aria-label="Сложный · 3 из 3">★★★</span></span><small class="learned-label" hidden="">✓ Выучен</small></span></a></li><li><a href="#b46" data-title="Эффект Доплера" data-types="Т" data-stars="2" data-category="Колебания и волны"><span class="index">46</span> <span>Эффект Доплера<span class="badges"><span class="kind" role="img" title="текст и набранные формулы" aria-label="текст и набранные формулы">Т</span><span class="stars" role="img" title="Средний · 2 из 3" aria-label="Средний · 2 из 3">★★</span></span><small class="learned-label" hidden="">✓ Выучен</small></span></a></li></ul></section><section data-category="Электричество"><h3>Электричество</h3><ul><li><a href="#b47" data-title="Взаимодействие электрических зарядов. Закон сохранения заряда" data-types="Т" data-stars="1" data-category="Электричество"><span class="index">47</span> <span>Взаимодействие электрических зарядов. Закон сохранения заряда<span class="badges"><span class="kind" role="img" title="текст и набранные формулы" aria-label="текст и набранные формулы">Т</span><span class="stars" role="img" title="Лёгкий · 1 из 3" aria-label="Лёгкий · 1 из 3">★</span></span><small class="learned-label" hidden="">✓ Выучен</small></span></a></li><li><a href="#b48" data-title="Напряженность и потенциал электрического поля. Принцип суперпозиции. Теорема о циркуляции вектора Е" data-types="Т" data-stars="2" data-category="Электричество"><span class="index">48</span> <span>Напряженность и потенциал электрического поля. Принцип суперпозиции. Теорема о циркуляции вектора Е<span class="badges"><span class="kind" role="img" title="текст и набранные формулы" aria-label="текст и набранные формулы">Т</span><span class="stars" role="img" title="Средний · 2 из 3" aria-label="Средний · 2 из 3">★★</span></span><small class="learned-label" hidden="">✓ Выучен</small></span></a></li><li><a href="#b49" data-title="Силовые линии и эквипотенциальные поверхности" data-types="ФТ" data-stars="1" data-category="Электричество"><span class="index">49</span> <span>Силовые линии и эквипотенциальные поверхности<span class="badges"><span class="kind" role="img" title="фото тетради или доски" aria-label="фото тетради или доски">Ф</span><span class="kind" role="img" title="текст и набранные формулы" aria-label="текст и набранные формулы">Т</span><span class="stars" role="img" title="Лёгкий · 1 из 3" aria-label="Лёгкий · 1 из 3">★</span></span><small class="learned-label" hidden="">✓ Выучен</small></span></a></li><li><a href="#b50" data-title="Связь напряженности и потенциала электрического поля" data-types="Т" data-stars="2" data-category="Электричество"><span class="index">50</span> <span>Связь напряженности и потенциала электрического поля<small>Из билетов 48 и 49</small><span class="badges"><span class="kind" role="img" title="текст и набранные формулы" aria-label="текст и набранные формулы">Т</span><span class="stars" role="img" title="Средний · 2 из 3" aria-label="Средний · 2 из 3">★★</span></span><small class="learned-label" hidden="">✓ Выучен</small></span></a></li><li><a href="#b51" data-title="Напряженность и потенциал электрического диполя" data-types="ФТ" data-stars="3" data-category="Электричество"><span class="index">51</span> <span>Напряженность и потенциал электрического диполя<span class="badges"><span class="kind" role="img" title="фото тетради или доски" aria-label="фото тетради или доски">Ф</span><span class="kind" role="img" title="текст и набранные формулы" aria-label="текст и набранные формулы">Т</span><span class="stars" role="img" title="Сложный · 3 из 3" aria-label="Сложный · 3 из 3">★★★</span></span><small class="learned-label" hidden="">✓ Выучен</small></span></a></li><li><a href="#b52" data-title="Электрический диполь во внешнем поле" data-types="Т" data-stars="2" data-category="Электричество"><span class="index">52</span> <span>Электрический диполь во внешнем поле<span class="badges"><span class="kind" role="img" title="текст и набранные формулы" aria-label="текст и набранные формулы">Т</span><span class="stars" role="img" title="Средний · 2 из 3" aria-label="Средний · 2 из 3">★★</span></span><small class="learned-label" hidden="">✓ Выучен</small></span></a></li><li><a href="#b53" data-title="Теорема Гаусса для вектора Е" data-types="ФТ" data-stars="2" data-category="Электричество"><span class="index">53</span> <span>Теорема Гаусса для вектора Е<span class="badges"><span class="kind" role="img" title="фото тетради или доски" aria-label="фото тетради или доски">Ф</span><span class="kind" role="img" title="текст и набранные формулы" aria-label="текст и набранные формулы">Т</span><span class="stars" role="img" title="Средний · 2 из 3" aria-label="Средний · 2 из 3">★★</span></span><small class="learned-label" hidden="">✓ Выучен</small></span></a></li><li><a href="#b54" data-title="Следствия из теоремы Гаусса для вектора Е" data-types="ФТ" data-stars="3" data-category="Электричество"><span class="index">54</span> <span>Следствия из теоремы Гаусса для вектора Е<span class="badges"><span role="img" title="текст и набранные формулы" aria-label="текст и набранные формулы" class="kind">Т</span><span role="img" title="фото конспекта" aria-label="фото конспекта" class="kind">Ф</span><span class="stars" role="img" title="Сложный · 3 из 3" aria-label="Сложный · 3 из 3">★★★</span></span><small class="learned-label" hidden="">✓ Выучен</small></span></a></li><li><a href="#b55" data-title="Равновесие электрических зарядов на проводнике" data-types="ФТ" data-stars="2" data-category="Электричество"><span class="index">55</span> <span>Равновесие электрических зарядов на проводнике<small>Частичный конспект</small><span class="badges"><span role="img" title="текст и набранные формулы" aria-label="текст и набранные формулы" class="kind">Т</span><span role="img" title="фото конспекта" aria-label="фото конспекта" class="kind">Ф</span><span class="stars" role="img" title="Средний · 2 из 3" aria-label="Средний · 2 из 3">★★</span></span><small class="learned-label" hidden="">✓ Выучен</small></span></a></li><li><a href="#b56" data-title="Диэлектрики" data-types="ФТ" data-stars="2" data-category="Электричество"><span class="index">56</span> <span>Диэлектрики<span class="badges"><span role="img" title="текст и набранные формулы" aria-label="текст и набранные формулы" class="kind">Т</span><span role="img" title="фото конспекта" aria-label="фото конспекта" class="kind">Ф</span><span class="stars" role="img" title="Средний · 2 из 3" aria-label="Средний · 2 из 3">★★</span></span><small hidden="" class="learned-label">✓ Выучен</small></span></a></li><li><a href="#b57" data-title="Теорема Гаусса для вектора D" data-types="ФТ" data-stars="2" data-category="Электричество"><span class="index">57</span> <span>Теорема Гаусса для вектора D<span class="badges"><span role="img" title="текст и набранные формулы" aria-label="текст и набранные формулы" class="kind">Т</span><span role="img" title="фото конспекта" aria-label="фото конспекта" class="kind">Ф</span><span class="stars" role="img" title="Средний · 2 из 3" aria-label="Средний · 2 из 3">★★</span></span><small hidden="" class="learned-label">✓ Выучен</small></span></a></li><li><a href="#b58" data-title="Граничные условия для векторов Е и D" data-types="ФТ" data-stars="3" data-category="Электричество"><span class="index">58</span> <span>Граничные условия для векторов Е и D<span class="badges"><span role="img" title="текст и набранные формулы" aria-label="текст и набранные формулы" class="kind">Т</span><span role="img" title="фото конспекта" aria-label="фото конспекта" class="kind">Ф</span><span class="stars" role="img" title="Сложный · 3 из 3" aria-label="Сложный · 3 из 3">★★★</span></span><small hidden="" class="learned-label">✓ Выучен</small></span></a></li><li><a href="#b59" data-title="Электроемкость" data-types="Т" data-stars="1" data-category="Электричество"><span class="index">59</span> <span>Электроемкость<span class="badges"><span role="img" title="текст и набранные формулы" aria-label="текст и набранные формулы" class="kind">Т</span><span class="stars" role="img" title="Лёгкий · 1 из 3" aria-label="Лёгкий · 1 из 3">★</span></span><small hidden="" class="learned-label">✓ Выучен</small></span></a></li><li><a href="#b60" data-title="Электроёмкость сферического, цилиндрического и плоского конденсаторов" data-types="ФТ" data-stars="3" data-category="Электричество"><span class="index">60</span> <span>Электроёмкость сферического, цилиндрического и плоского конденсаторов<span class="badges"><span role="img" title="текст и набранные формулы" aria-label="текст и набранные формулы" class="kind">Т</span><span role="img" title="фото конспекта" aria-label="фото конспекта" class="kind">Ф</span><span class="stars" role="img" title="Сложный · 3 из 3" aria-label="Сложный · 3 из 3">★★★</span></span><small hidden="" class="learned-label">✓ Выучен</small></span></a></li><li><a href="#b61" data-title="Энергия электрического поля" data-types="ФТ" data-stars="2" data-category="Электричество"><span class="index">61</span> <span>Энергия электрического поля<span class="badges"><span role="img" title="текст и набранные формулы" aria-label="текст и набранные формулы" class="kind">Т</span><span role="img" title="фото конспекта" aria-label="фото конспекта" class="kind">Ф</span><span class="stars" role="img" title="Средний · 2 из 3" aria-label="Средний · 2 из 3">★★</span></span><small hidden="" class="learned-label">✓ Выучен</small></span></a></li></ul></section></div>
 </nav>
 <main id="main">
+<div class="study-heading">
+  <p>Экзаменационные билеты <span class="study-term">1-й семестр · 2026–2027</span></p>
+  <a class="action" href="../index.html">К тестам</a>
+</div>
 <div class="controls">
 <label for="view">Вид</label>
-<select id="view"><option value="regular" selected>Развёрнутый конспект</option><option value="exam">К экзамену</option></select>
-<button id="learned" class="learned-toggle" type="button" role="switch" aria-checked="false" aria-label="Билет выучен"><span class="switch-track" aria-hidden="true"></span><span id="learned-text" aria-hidden="true">Не выучен</span></button>
-<button id="download-ticket" type="button" class="download-ticket" title="Скачать открытый билет как отдельный HTML-файл">Скачать билет</button>
-<p id="download-status" role="status" hidden=""></p><button id="print" type="button" title="Напечатать билет или выбрать «Сохранить как PDF»">PDF / печать</button>
+<span class="theme-picker"><select id="view"><option value="regular" selected>Развёрнутый конспект</option><option value="exam">К экзамену</option></select></span>
+<button id="learned" class="action learned-toggle" type="button" role="switch" aria-checked="false" aria-label="Билет выучен"><span class="switch-track" aria-hidden="true"></span><span id="learned-text" aria-hidden="true">Не выучен</span></button>
+<button id="download-ticket" type="button" class="action primary-action" title="Скачать открытый билет как отдельный HTML-файл">Скачать билет</button>
+<p id="download-status" role="status" hidden=""></p><button id="print" class="action" type="button" title="Напечатать билет или выбрать «Сохранить как PDF»">PDF / печать</button>
 </div>
 
 <article class="ticket" id="b1" data-types="ФТ" data-stars="1"><header><p class="label">Билет 1</p><h1 tabindex="-1">Кинематика материальной точки</h1><span class="badges"><span class="kind" role="img" title="фото тетради или доски" aria-label="фото тетради или доски">Ф</span><span class="kind" role="img" title="текст и набранные формулы" aria-label="текст и набранные формулы">Т</span><span class="stars" role="img" title="Лёгкий · 1 из 3" aria-label="Лёгкий · 1 из 3">★</span></span></header><h2 class="notes-heading">Данные конспекта</h2><p>Материальная точка — модель тела, размерами и формой которого в условиях задачи можно пренебречь.</p><p>Материальной точкой можно считать тело, размеры и форма которого несущественны в поставленной задаче. При выборе модели учитывают размеры тела и характер задачи. <em>Пример: теплоход плывет через Атлантический океан.</em></p>
@@ -2890,10 +2924,10 @@ E_z=-\frac{\partial\varphi}{\partial z}.</annotation></semantics></math></span><
 
 
 <nav class="ticket-pages" aria-label="Переход между билетами">
-  <a id="previous-ticket" hidden>← Предыдущий</a><a id="next-ticket" hidden>Следующий →</a>
+  <a class="action" id="previous-ticket" hidden>← Предыдущий</a><a class="action" id="next-ticket" hidden>Следующий →</a>
 </nav>
 <dialog id="image-viewer" aria-label="Увеличенный рисунок">
-  <div class="viewer-toolbar"><button id="close-image" type="button" autofocus>Закрыть ×</button></div>
+  <div class="viewer-toolbar"><button class="action" id="close-image" type="button" autofocus>Закрыть ×</button></div>
   <img alt="">
 </dialog></main>
 </div>
