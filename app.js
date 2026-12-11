@@ -278,9 +278,15 @@ function showAlphabet() {
 }
 
 const tabs = [...document.querySelectorAll("[role='tab']")];
+const sessionButton = document.querySelector("#session-button");
+const sessionPanel = document.querySelector("#panel-session");
+let currentTab = tabs.find(tab => tab.getAttribute("aria-selected") === "true");
 
 function activateTab(selected) {
-  if (selected.getAttribute("aria-selected") === "true") return;
+  if (selected === currentTab && sessionPanel.hidden) return;
+  currentTab = selected;
+  sessionButton.setAttribute("aria-expanded", "false");
+  sessionPanel.hidden = true;
   if (selected.id === "tab-alphabet") showAlphabet();
   for (const tab of tabs) {
     const active = tab === selected;
@@ -290,6 +296,20 @@ function activateTab(selected) {
   }
   window.scrollTo(0, 0);
 }
+
+sessionButton.addEventListener("click", () => {
+  if (!sessionPanel.hidden) {
+    activateTab(currentTab);
+    return;
+  }
+  for (const tab of tabs) {
+    tab.setAttribute("aria-selected", "false");
+    document.getElementById(tab.getAttribute("aria-controls")).hidden = true;
+  }
+  sessionButton.setAttribute("aria-expanded", "true");
+  sessionPanel.hidden = false;
+  window.scrollTo(0, 0);
+});
 
 for (const [position, tab] of tabs.entries()) {
   tab.addEventListener("click", () => activateTab(tab));

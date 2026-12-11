@@ -97,6 +97,13 @@ button:focus-visible, [role="tabpanel"]:focus-visible, h2:focus-visible, h3:focu
   gap: 1rem;
 }
 
+.brand-area {
+  display: flex;
+  align-items: center;
+  gap: .85rem;
+  margin-inline-end: auto;
+}
+
 .brand {
   display: flex;
   align-items: center;
@@ -105,10 +112,11 @@ button:focus-visible, [role="tabpanel"]:focus-visible, h2:focus-visible, h3:focu
   font-size: 1.06rem;
   font-weight: 690;
   letter-spacing: -.02em;
+  white-space: nowrap;
 }
 
 .brand-period { color: var(--accent); }
-.brand { margin-inline-end: auto; }
+.brand-mark { flex-shrink: 0; }
 
 .theme-picker {
   position: relative;
@@ -656,6 +664,52 @@ h1 {
   cursor: default;
 }
 
+.session-button.action {
+  background: var(--surface);
+  color: var(--accent);
+}
+
+.session-button.action[aria-expanded="true"] {
+  border-color: var(--line-selected);
+  background: var(--surface-selected);
+}
+
+.session-filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(9rem, 14rem);
+  gap: .85rem 1rem;
+  max-width: 46rem;
+}
+
+.session-field { min-width: 0; }
+.session-field label {
+  display: block;
+  margin-bottom: .45rem;
+  color: var(--muted);
+  font-size: .92rem;
+  font-weight: 620;
+}
+.session-field .search-box { margin-top: 0; width: 100%; }
+.session-field select { min-height: 3.6rem; }
+.session-field select:disabled { cursor: default; }
+.session-status, .session-topics { margin-top: 1.25rem; }
+
+.session-topics { display: grid; gap: .65rem; }
+.session-topic {
+  padding: .85rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: .75rem;
+  background: var(--surface);
+}
+.session-topic summary { font-weight: 650; cursor: pointer; }
+.session-topic summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.session-topic summary span { margin-inline-start: .65rem; color: var(--muted); font-size: .9rem; }
+.session-topic section { margin-top: 1rem; line-height: 1.55; }
+.session-topic section h3 { margin-bottom: .35rem; font-size: 1rem; color: var(--accent); }
+.session-topic section p + p { margin-top: .5rem; }
+.session-topic section ul, .session-topic section ol { margin-block: 0; padding-inline-start: 1.35rem; }
+.session-topic section p, .session-topic section li { overflow-wrap: anywhere; white-space: pre-wrap; }
+
 #quiz-builder, #quiz-attempt { max-width: 56rem; }
 
 .builder-heading, .selection-bar, .quiz-progress-labels, .quiz-summary {
@@ -791,4 +845,18 @@ h1 {
 
 @media (pointer: coarse) {
   .suggestions button, .tabs button, .alphabet-letters button { min-height: 2.75rem; }
+}
+
+@media (max-width: 30rem) {
+  .session-filters { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 26rem) {
+  .brand-area, .brand { gap: .35rem; }
+  .brand { font-size: .94rem; }
+  .brand-mark { width: 1.65rem; height: 1.65rem; }
+  .session-button.action { padding-inline: .45rem; font-size: .875rem; }
+  .header-inner .theme-picker { width: clamp(5.5rem, 26vw, 7rem); }
+  .header-inner .theme-picker select { padding-inline: .45rem 1.35rem; text-overflow: ellipsis; }
+  .header-inner .theme-picker::after { right: .6rem; }
 }
