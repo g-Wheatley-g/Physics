@@ -53,10 +53,13 @@ function questionCount(count) {
 }
 
 const lmsQuestions = typeof physicsLmsQuestions === "undefined" ? [] : physicsLmsQuestions;
-const index = [...physicsQuestions, ...lmsQuestions].map(entry => {
+const pdfQuestions = typeof physicsPdfQuestions === "undefined" ? [] : physicsPdfQuestions;
+const index = [...physicsQuestions, ...lmsQuestions, ...pdfQuestions].map(entry => {
   const words = questionWords(entry.question);
   const extra = [entry.topic, entry.original?.question, entry.searchHint,
-    entry.lmsNumbers && "ЛМС " + entry.lmsNumbers[0]].filter(Boolean).join(" ");
+    entry.lmsNumbers && "ЛМС " + entry.lmsNumbers[0],
+    entry.pdfSources?.map(({ number }) => "PDF " + number).join(" "),
+    entry.options?.join(" ")].filter(Boolean).join(" ");
   const searchText = [...words.map(word => normalizeWord(word[0])), ...searchTerms(extra)].join(" ");
   return { ...entry, words, searchText };
 });
@@ -116,7 +119,7 @@ function createOriginalPart(label, text, images = []) {
   return section;
 }
 
-function createOriginal(original) {
+function createOriginal(original, pdfSources) {
   const details = document.createElement("details");
   details.className = "question-original";
   const summary = document.createElement("summary");
@@ -127,10 +130,15 @@ function createOriginal(original) {
     details.removeEventListener("toggle", populate);
     const page = document.createElement("p");
     page.className = "question-topic";
-    page.textContent = "Источник в первом Word-файле — PDF, с. " + original.page;
+    page.textContent = pdfSources
+      ? pdfSources.map(({ number, reference }) => "№" + number + " · " + reference).join(" / ")
+      : "Источник в первом Word-файле — PDF, с. " + original.page;
     details.append(page,
       createOriginalPart("Исходное условие", original.question, original.questionImages),
       createOriginalPart("Исходный ответ", original.answer, original.answerImages));
+    if (original.remarks?.length) {
+      details.append(createOriginalPart("Примечания", original.remarks.join(" ")));
+    }
   };
   details.addEventListener("toggle", populate);
   return details;
@@ -140,18 +148,29 @@ function createCard(entry, highlightedTerms = []) {
   const card = questionCard.content.firstElementChild.cloneNode(true);
   renderQuestion(card.querySelector("h3"), entry, highlightedTerms);
   const note = card.querySelector(".source-note");
-  if (entry.topic) {
+  if (entry.topic || entry.pdfSources) {
     const topic = document.createElement("p");
     topic.className = "question-topic";
-    topic.textContent = entry.topic + " · ЛМС №" + entry.lmsNumbers[0];
+    topic.textContent = entry.pdfSources
+      ? "PDF №" + entry.pdfSources.map(({ number }) => number).join(", №")
+      : entry.topic + " · ЛМС №" + entry.lmsNumbers[0];
     note.before(topic);
+  }
+  if (entry.options?.length) {
+    const list = document.createElement("ul");
+    for (const option of entry.options) {
+      const item = document.createElement("li");
+      item.textContent = option;
+      list.append(item);
+    }
+    note.before(list);
   }
   if (entry.sourceNote) note.textContent = entry.sourceNote;
   note.hidden = !entry.incomplete && !entry.sourceNote;
   const multiple = entry.answers.length > 1;
   card.querySelector(".answer-label").textContent = multiple ? "Ответы" : "Ответ";
   const content = card.querySelector(".answer-content");
-  if (entry.original) card.append(createOriginal(entry.original));
+  if (entry.original) card.append(createOriginal(entry.original, entry.pdfSources));
 
   if (!multiple) {
     content.textContent = entry.answers[0];
