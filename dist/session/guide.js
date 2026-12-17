@@ -10,6 +10,7 @@ const entries = [...toc.querySelectorAll(".toc a")].map(link => ({
   item: link.closest("li"),
   id: link.hash.slice(1),
   number: link.hash.slice(2),
+  examNumber: link.dataset.examNumber,
   category: link.dataset.category,
   difficulty: link.dataset.stars,
   searchable: normalize(link.dataset.title + " " + link.dataset.category)
@@ -89,7 +90,9 @@ function filterContents() {
   let matches = 0;
   for (const entry of entries) {
     const matchesText = tokens.every(token =>
-      /^\d/.test(token) ? entry.number === token : entry.searchable.includes(token)
+      /^\d/.test(token)
+        ? entry.number === token || entry.examNumber === token
+        : entry.searchable.includes(token)
     );
     const isLearned = learned.has(entry.id);
     const matchesStatus = statusFilter.value === "all" ||
