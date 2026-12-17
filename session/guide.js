@@ -10,10 +10,27 @@ const entries = [...toc.querySelectorAll(".toc a")].map(link => ({
   item: link.closest("li"),
   id: link.hash.slice(1),
   number: link.hash.slice(2),
+  examNumber: link.dataset.examNumber,
   category: link.dataset.category,
   difficulty: link.dataset.stars,
   searchable: normalize(link.dataset.title + " " + link.dataset.category)
 }));
+
+// Site IDs, not exam numbers. The 12 December 2026 list combines b59 and b60 in question 58.
+const outsideExam = new Set(["b19,5", "b28,5", "b29,5", "b43,5", "b50"]);
+for (const entry of entries) {
+  if (!outsideExam.has(entry.id)) continue;
+  const status = document.createElement("strong");
+  status.textContent = "Отсутствуют в итоговом списке";
+  status.title = "В перечне от 12 декабря 2026 года эта тема не выделена в отдельный вопрос.";
+  const line = document.createElement("small");
+  line.append(status);
+  entry.link.querySelector(".badges").before(line);
+  entry.searchable += " " + normalize(status.textContent);
+
+  const label = ticketById.get(entry.id).querySelector("header .label");
+  label.append(" · ", status.cloneNode(true));
+}
 
 const query = document.querySelector("#query");
 const categoryFilter = document.querySelector("#filter-category");
@@ -73,7 +90,9 @@ function filterContents() {
   let matches = 0;
   for (const entry of entries) {
     const matchesText = tokens.every(token =>
-      /^\d/.test(token) ? entry.number === token : entry.searchable.includes(token)
+      /^\d/.test(token)
+        ? entry.number === token || entry.examNumber === token
+        : entry.searchable.includes(token)
     );
     const isLearned = learned.has(entry.id);
     const matchesStatus = statusFilter.value === "all" ||
